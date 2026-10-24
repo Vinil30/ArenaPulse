@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+  <title id="title">ArenaPulse Electric Arena Emblem</title>
+  <desc id="desc">A creative neon SVG artwork with an arena bowl, glowing pulse waves, orbiting shards, and a radiant central energy core.</desc>
+
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#071116"/>
+      <stop offset=".46" stop-color="#10242b"/>
+      <stop offset="1" stop-color="#111019"/>
+    </linearGradient>
+
+    <radialGradient id="coreGlow" cx="50%" cy="48%" r="52%">
+      <stop offset="0" stop-color="#fff7bd"/>
+      <stop offset=".17" stop-color="#65f4ff"/>
+      <stop offset=".48" stop-color="#4e6cff"/>
+      <stop offset=".82" stop-color="#e23cff"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="pulseStroke" x1="180" y1="0" x2="1420" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2af7ff"/>
+      <stop offset=".32" stop-color="#f6ff6a"/>
+      <stop offset=".62" stop-color="#ff4fd8"/>
+      <stop offset="1" stop-color="#29ff9a"/>
+    </linearGradient>
+
+    <linearGradient id="rim" x1="250" y1="765" x2="1350" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#21f5ff"/>
+      <stop offset=".28" stop-color="#9aff65"/>
+      <stop offset=".58" stop-color="#ffe45e"/>
+      <stop offset=".83" stop-color="#ff42c8"/>
+      <stop offset="1" stop-color="#8f7dff"/>
+    </linearGradient>
+
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".58"/>
+      <stop offset=".5" stop-color="#9ff6ff" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity=".04"/>
+    </linearGradient>
+
+    <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="14" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="0 0 0 0 0.11  0 0 0 0 0.88  0 0 0 0 1  0 0 0 .92 0" result="glow"/>
+      <feMerge>
+        <feMergeNode in="glow"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="hotGlow" x="-70%" y="-70%" width="240%" height="240%">
+      <feGaussianBlur stdDeviation="7" result="blurA"/>
+      <feGaussianBlur stdDeviation="22" in="SourceAlpha" result="blurB"/>
+      <feColorMatrix in="blurB" type="matrix" values="0 0 0 0 1  0 0 0 0 .21  0 0 0 0 .82  0 0 0 .9 0" result="pink"/>
+      <feMerge>
+        <feMergeNode in="pink"/>
+        <feMergeNode in="blurA"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+
+    <filter id="grain">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+      <feComponentTransfer>
+        <feFuncA type="table" tableValues="0 .08"/>
+      </feComponentTransfer>
+    </filter>
+
+    <clipPath id="arenaClip">
+      <path d="M186 680C275 514 501 415 801 415c298 0 524 99 613 265-96 151-316 244-613 244-299 0-519-93-615-244Z"/>
+    </clipPath>
+
+    <mask id="fadeTop">
+      <linearGradient id="fadeGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff" stop-opacity=".2"/>
+        <stop offset=".42" stop-color="#fff"/>
+        <stop offset="1" stop-color="#fff"/>
+      </linearGradient>
+      <rect width="1600" height="1000" fill="url(#fadeGrad)"/>
+    </mask>
+
+    <symbol id="spark" viewBox="-20 -20 40 40">
+      <path d="M0-18 4-4 18 0 4 4 0 18-4 4-18 0-4-4Z"/>
+    </symbol>
+  </defs>
+
+  <rect width="1600" height="1000" fill="url(#night)"/>
+  <rect width="1600" height="1000" filter="url(#grain)" opacity=".52"/>
+
+  <g opacity=".68">
+    <circle cx="800" cy="500" r="384" fill="url(#coreGlow)" opacity=".42"/>
+    <circle cx="800" cy="500" r="250" fill="url(#coreGlow)" opacity=".36"/>
+  </g>
+
+  <g stroke="#ffffff" stroke-opacity=".08" fill="none">
+    <path d="M80 214C369 114 720 91 1048 150c199 36 353 104 472 184"/>
+    <path d="M18 852c272-94 554-127 845-99 249 24 462 87 640 185"/>
+    <path d="M206 126c160 275 352 485 575 628 165 105 346 171 543 198"/>
+    <path d="M1396 96c-161 281-365 500-613 656-165 103-343 166-534 188"/>
+  </g>
+
+  <g transform="translate(800 488)" opacity=".72" stroke="url(#pulseStroke)" fill="none" filter="url(#softGlow)">
+    <ellipse rx="590" ry="152" stroke-width="3"/>
+    <ellipse rx="458" ry="118" stroke-width="2" opacity=".64"/>
+    <ellipse rx="322" ry="83" stroke-width="2" opacity=".46"/>
+    <path d="M-600 0h120l34-48 53 108 63-174 61 254 74-167 53 79 75-52h86l51-91 51 181 58-119 40 29h381" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-600 0h120l34-48 53 108 63-174 61 254 74-167 53 79 75-52h86l51-91 51 181 58-119 40 29h381" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".88"/>
+  </g>
+
+  <g clip-path="url(#arenaClip)" mask="url(#fadeTop)">
+    <path d="M184 680C284 542 508 461 801 461c292 0 516 81 615 219-90 142-311 230-615 230-305 0-526-88-617-230Z" fill="#0b171c" opacity=".9"/>
+    <path d="M202 690C298 580 516 515 800 515s502 65 598 175c-93 105-306 169-598 169-293 0-506-64-598-169Z" fill="#111c24"/>
+    <path d="M256 700c95-78 290-124 544-124s449 46 544 124c-95 77-290 124-544 124s-449-47-544-124Z" fill="#18252d"/>
+
+    <g stroke="#9dfcff" stroke-opacity=".16" stroke-width="2">
+      <path d="M800 459v452"/>
+      <path d="M620 471 515 893"/>
+      <path d="M980 471l105 422"/>
+      <path d="M450 510 262 815"/>
+      <path d="M1150 510l188 305"/>
+      <path d="M302 594h996"/>
+      <path d="M222 685h1156"/>
+      <path d="M280 775h1040"/>
+      <path d="M407 846h786"/>
+    </g>
+
+    <g fill="none" stroke="url(#rim)" stroke-linecap="round">
+      <path d="M189 680C281 519 510 423 801 423c289 0 518 96 610 257" stroke-width="16" filter="url(#hotGlow)"/>
+      <path d="M205 696c92 139 310 219 596 219 284 0 502-80 594-219" stroke-width="12" opacity=".84"/>
+      <path d="M291 686c86-83 278-133 509-133s423 50 509 133" stroke-width="6" opacity=".8"/>
+      <path d="M351 742c98 62 258 96 449 96s351-34 449-96" stroke-width="5" opacity=".64"/>
+    </g>
+  </g>
+
+  <g transform="translate(800 500)" filter="url(#hotGlow)">
+    <circle r="102" fill="#051116" stroke="url(#pulseStroke)" stroke-width="8"/>
+    <circle r="78" fill="url(#coreGlow)" opacity=".9"/>
+    <path d="M-53 14h37l19-58 29 113 25-72h52" fill="none" stroke="#fff4a0" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M-72 0c32-72 113-72 144 0-28 76-113 76-144 0Z" fill="none" stroke="#65f4ff" stroke-width="4" opacity=".85"/>
+    <circle r="9" fill="#fff"/>
+  </g>
+
+  <g fill="url(#glass)" stroke="#ffffff" stroke-opacity=".38" stroke-width="1.5">
+    <path d="M368 308 505 251l-26 129Z" opacity=".55"/>
+    <path d="M1183 230 1298 334l-148 21Z" opacity=".5"/>
+    <path d="M239 477 354 435l-28 117Z" opacity=".45"/>
+    <path d="M1325 537 1460 584l-117 79Z" opacity=".5"/>
+    <path d="M633 170 717 79l47 125Z" opacity=".42"/>
+    <path d="M919 140 1059 84l-36 148Z" opacity=".37"/>
+  </g>
+
+  <g opacity=".9">
+    <use href="#spark" x="254" y="248" width="34" height="34" fill="#fff278"/>
+    <use href="#spark" x="1403" y="252" width="28" height="28" fill="#2af7ff"/>
+    <use href="#spark" x="1282" y="812" width="42" height="42" fill="#ff4fd8"/>
+    <use href="#spark" x="410" y="835" width="26" height="26" fill="#29ff9a"/>
+    <use href="#spark" x="723" y="214" width="22" height="22" fill="#ffffff"/>
+    <use href="#spark" x="1051" y="732" width="20" height="20" fill="#fff278"/>
+  </g>
+
+  <g transform="translate(800 500)" fill="none" stroke-linecap="round">
+    <path d="M-530-260C-270-415 196-409 512-232" stroke="#2af7ff" stroke-width="4" opacity=".26"/>
+    <path d="M-578 242C-275 399 233 396 574 210" stroke="#ff4fd8" stroke-width="4" opacity=".25"/>
+    <path d="M-664-14C-386-166-3-196 327-111 481-72 607-7 698 83" stroke="#fff278" stroke-width="3" opacity=".2"/>
+  </g>
+
+  <g font-family="Inter, Segoe UI, Arial, sans-serif" text-anchor="middle">
+    <text x="800" y="121" fill="#ffffff" font-size="58" font-weight="800" letter-spacing="0">ARENA PULSE</text>
+    <text x="800" y="166" fill="#9dfcff" font-size="20" font-weight="600" letter-spacing="4">LIVE SIGNAL SYSTEM</text>
+  </g>
+
+  <g transform="translate(60 904)" font-family="Inter, Segoe UI, Arial, sans-serif" fill="#d8fbff">
+    <rect x="0" y="0" width="318" height="48" rx="8" fill="#ffffff" opacity=".06" stroke="#ffffff" stroke-opacity=".18"/>
+    <circle cx="29" cy="24" r="8" fill="#29ff9a"/>
+    <text x="52" y="30" font-size="17" font-weight="700">CREATIVE SVG ASSET</text>
+  </g>
+</svg>
