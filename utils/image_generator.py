@@ -13,34 +13,32 @@ class ImageforArenaPulse:
         if not self.api_key:
             raise ValueError("HF_API_KEY not found")
 
-        # Proper Inference Client (2026 supported way)
-        self.client = InferenceClient(
-            provider="hf-inference",
-            api_key=self.api_key,
-        )
+        # (provider, model) pairs, tried in order. "auto" lets Hugging Face pick
+        # a provider that currently serves the model.
+        self.backends = [
+            ("auto", "black-forest-labs/FLUX.1-schnell"),
+            ("hf-inference", "stabilityai/stable-diffusion-3-medium-diffusers"),
+        ]
 
-        # Use a publicly hosted model
-        self.model = "black-forest-labs/FLUX.1-schnell"
-
-    def generate_image_arena(self, prompt: str, max_retries: int = 3):
+    def generate_image_arena(self, prompt: str, max_retries: int = 2):
         if not prompt or not prompt.strip():
             raise ValueError("Image prompt is empty")
 
+        errors = []
         for attempt in range(max_retries):
-            try:
-                print(f"Generating image via HF Inference (attempt {attempt+1}/{max_retries})...")
+            for provider, model in self.backends:
+                try:
+                    print(f"Generating image with {model} (attempt {attempt+1}/{max_retries})...")
+                    client = InferenceClient(provider=provider, api_key=self.api_key)
+                    # Returns a PIL.Image
+                    return client.text_to_image(
+                        prompt=prompt,
+                        model=model,
+                        height=1280,
+                        width=720,
+                    )
+                except Exception as e:
+                    print(f"Attempt {attempt+1} with {model} failed: {e}")
+                    errors.append(f"{model}: {e}")
 
-                image = self.client.text_to_image(
-                    prompt=prompt,
-                    model=self.model,
-                    height=1280,
-                    width=720,
-                )
-
-                # It already returns PIL.Image
-                return image
-
-            except Exception as e:
-                print(f"⚠ Attempt {attempt+1} failed: {e}")
-
-        raise RuntimeError("Image generation failed after retries")
+        raise RuntimeError("Image generation failed. " + " | ".join(errors[-len(self.backends):]))
