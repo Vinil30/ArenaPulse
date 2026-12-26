@@ -39,7 +39,11 @@ def image_generation(state: AgentState) -> AgentState:
         if is_invalid_generated_post(post):
             continue
 
-        pil_image = image_generator.generate_image_arena(post["image_prompt"])
+        pil_image = image_generator.generate_image_arena(
+            post.get("image_prompt") or post.get("title") or "news",
+            search=post.get("image_search"),
+            topic=post.get("topic")
+        )
         buffer = BytesIO()
         pil_image.save(buffer, format="JPEG")
         image_bytes = buffer.getvalue()

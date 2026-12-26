@@ -37,12 +37,14 @@ output = {
     "title": "Tensions Escalate: Israel vs Iran",
     "content": "A recent surge in hostilities between Israel and Iran has intensified geopolitical tensions in the Middle East. Diplomatic ties are strained as military posturing increases, drawing concern from global powers and raising the specter of conflict.",
     "image_prompt":" Generate a world map with iran and islam fighting",
+    "image_search":"world map",
     "source_url":"...",
     "topic":"..."
 }
 Select topic only from the following list:
 ['geography', 'sports', 'space', 'gaming', 'e-sports', 'crypto', 'stocks', 'health', 'fitness', 'weather', 'reality-shows', 'start-ups', 'tech', 'anime', 'movies', 'meme', 'others']
 Treat this as an example only and also give purely the above format including 3 things and also dont provide any extra info.It is necessary to include image_prompt in the resposne.
+image_search must be 1 to 3 common words naming a physical object or place that suits the news, for a stock photo search.
 If any summary doesn't provide optimal results or tells messages likes website unavailable or website under maintanance, then assign those title as error.
 """        
     
