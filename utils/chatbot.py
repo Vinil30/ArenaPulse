@@ -8,6 +8,8 @@ import random
 
 load_dotenv()
 
+GROQ_MODEL = os.environ.get("GROQ_MODEL") or "openai/gpt-oss-120b"
+
 class ChatBot:
     def __init__(self):
         self.client = OpenAI(
@@ -142,23 +144,25 @@ When presenting news:
 **User's Question:** {user_input}
 Provide a helpful, well-formatted markdown response."""
                 response = self.client.chat.completions.create(
-                    model="llama-3.3-70b-versatile",
+                    model=GROQ_MODEL,
+                    reasoning_effort="low",
                     messages=[
                         {"role": "system", "content": self.messages[0]["content"]},
                         {"role": "user", "content": context}
                     ],
                     temperature=0.7,
-                    max_tokens=800
+                    max_tokens=2000
                 )
                 
                 result = response.choices[0].message.content
                 
             else:
                 response = self.client.chat.completions.create(
-                    model="llama-3.3-70b-versatile",
+                    model=GROQ_MODEL,
+                    reasoning_effort="low",
                     messages=self.messages,
                     temperature=0.7,
-                    max_tokens=500
+                    max_tokens=1500
                 )
                 result = response.choices[0].message.content
             

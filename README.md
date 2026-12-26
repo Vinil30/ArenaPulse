@@ -174,6 +174,7 @@ Create a `.env` file in the project root:
 ```env
 groq_api_key=your_groq_key
 GROQ_URI=https://api.groq.com/openai/v1
+GROQ_MODEL=openai/gpt-oss-120b
 HF_API_KEY=your_huggingface_token
 search_api_key=your_tavily_key
 MONGO_URL=your_mongodb_connection_string
@@ -199,6 +200,7 @@ http://127.0.0.1:5000
 | --- | --- | --- |
 | `groq_api_key` | Yes | API key for the LLM provider |
 | `GROQ_URI` | Yes | Groq-compatible OpenAI API base URL |
+| `GROQ_MODEL` | No | Chat model ID, defaults to `openai/gpt-oss-120b` |
 | `HF_API_KEY` | Yes | Hugging Face token for image generation |
 | `search_api_key` | Yes | Tavily search API key |
 | `MONGO_URL` | Yes | MongoDB connection string |
